@@ -2,10 +2,11 @@ import SwiftUI
 
 struct ContentView: View {
     @ObservedObject var model: AppModel
+    var onLock: () -> Void = {}
 
     var body: some View {
         TabView {
-            DiagnosticView(model: model)
+            DiagnosticView(model: model, onLock: onLock)
                 .tabItem { Label("诊断", systemImage: "stethoscope") }
 
             ToggleView(model: model)
@@ -104,6 +105,7 @@ private struct BusyRow: View {
 
 private struct DiagnosticView: View {
     @ObservedObject var model: AppModel
+    var onLock: () -> Void = {}
 
     var body: some View {
         NavigationStack {
@@ -179,6 +181,14 @@ private struct DiagnosticView: View {
                 .padding(16)
             }
             .navigationTitle("诊断")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(action: onLock) {
+                        Image(systemName: "lock")
+                    }
+                    .accessibilityLabel("锁定返回关系计算器")
+                }
+            }
         }
     }
 }

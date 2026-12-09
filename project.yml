@@ -14,10 +14,10 @@ targets:
           enabled: 1
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.wcduoglass
+        PRODUCT_BUNDLE_IDENTIFIER: org.dpdns.fanxiaogao05.wcduoglass
         PRODUCT_NAME: WCDuoGlass
         # 填你自己的 Team ID（AltStore/SideStore 会自动覆盖）
-        DEVELOPMENT_TEAM: ""
+        DEVELOPMENT_TEAM: "6N2B8WNHR8"
         CODE_SIGN_STYLE: Automatic
         REGISTER_APP_GROUPS: YES
         GENERATE_INFOPLIST_FILE: YES
